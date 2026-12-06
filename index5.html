@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOW Média Group</title>
+  <!-- Böngészőfül ikon (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='900' font-size='24'%3ENOW%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #050507;
+      --bg-surface: #0e0e13;
+      --bg-surface-hover: #16161e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0b0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .nav-tab, .channel-code, .badge {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navigáció */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 7, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .brand-logo img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: #050507;
+    }
+
+    /* YouTube Ikon Gomb */
+    .yt-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .yt-icon-link:hover {
+      background: rgba(255, 0, 51, 0.14);
+      border-color: rgba(255, 0, 51, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .yt-icon-link svg {
+      width: 22px;
+      height: 22px;
+      fill: #ff0033;
+      flex-shrink: 0;
+    }
+
+    .yt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 0, 51, 0.12);
+      border: 1px solid rgba(255, 0, 51, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .yt-chip:hover {
+      background: rgba(255, 0, 51, 0.25);
+      border-color: #ff0033;
+    }
+
+    .yt-chip svg {
+      width: 17px;
+      height: 17px;
+      fill: #ff0033;
+    }
+
+    /* Oldalszekciók */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(79, 172, 254, 0.12), transparent 50%),
+                  var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 56px 48px;
+      margin-bottom: 48px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4facfe;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #050507;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* Csatorna rács a Főoldalon */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .channel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .channel-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .channel-logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      background: #000000;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .channel-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .channel-code {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    /* Csatornakiosztás (Kattintásra lenyíló harmonika) */
+    .lineup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lineup-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .lineup-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .lineup-header {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lineup-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lineup-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: #000000;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lineup-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .lineup-arrow {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      transition: transform 0.25s ease;
+    }
+
+    .lineup-item.open .lineup-arrow {
+      transform: rotate(180deg);
+      color: #ffffff;
+    }
+
+    .lineup-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid transparent;
+    }
+
+    .lineup-item.open .lineup-body {
+      max-height: 320px;
+      padding: 20px 24px 24px;
+      border-top-color: var(--border-subtle);
+    }
+
+    .lineup-theme-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .lineup-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #d0d0dc;
+    }
+
+    /* Hírek */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .news-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .news-date {
+      font-size: 0.78rem;
+      color: #4facfe;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .news-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .news-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Rólunk */
+    .about-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 40px;
+    }
+
+    .about-box p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+
+    .availability-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .availability-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 32px 24px; }
+      .nav-tabs { width: 100%; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand-logo" onclick="switchTab('home')">
+        <img src="Now Media group logo.jpg" alt="NOW Média Group" onerror="this.outerHTML='<span style=\'font-family:Montserrat,sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:-0.03em;\'>NOW <span style=\'font-weight:500;font-size:0.95rem;color:#a0a0b0;\'>Média Group</span></span>'">
+      </div>
+      <div class="nav-right">
+        <nav class="nav-tabs">
+          <button class="nav-tab active" data-target="home" onclick="switchTab('home')">Főoldal</button>
+          <button class="nav-tab" data-target="news" onclick="switchTab('news')">Hírek</button>
+          <button class="nav-tab" data-target="lineup" onclick="switchTab('lineup')">Csatornakiosztás</button>
+          <button class="nav-tab" data-target="about" onclick="switchTab('about')">Rólunk</button>
+        </nav>
+        <a href="https://youtube.com/@nexustvmediagroup?si=0ISAqASTEXnxoLNe" target="_blank" rel="noopener noreferrer" class="yt-icon-link" title="YouTube csatorna megnyitása">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- FŐOLDAL -->
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <span class="hero-tag mono">NOW MÉDIA GROUP</span>
+        <h1>Új generációs televíziós portfólió.</h1>
+        <p>Hat karakteres csatorna, kompromisszummentes képminőség és modern szórakoztatás egyetlen médiacsoportban.</p>
+        <button class="btn-primary" onclick="switchTab('lineup')">Csatornák megtekintése</button>
+      </div>
+
+      <h2 class="section-title">Csatornáink</h2>
+      <div class="channels-grid" id="home-channels-grid"></div>
+    </section>
+
+    <!-- HÍREK -->
+    <section id="news" class="page-section">
+      <h2 class="section-title">Hírek és közlemények</h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <span class="news-date mono">2026. 12. 01.</span>
+          <h3>Megújult vizuális arculattal jelentkezik a NOW Média Group</h3>
+          <p>Egységes, modern megjelenést és új generációs logórendszert kapott a médiacsoport mind a hat televíziós csatornája.</p>
+        </article>
+        <article class="news-card">
+          <span class="news-date mono">2026. 11. 18.</span>
+          <h3>4K HDR fejlesztések az N2 és N5 csatornákon</h3>
+          <p>Tovább bővült a nagy dinamikatartományú tartalmak aránya a sport- és mozicsatornánk kínálatában.</p>
+        </article>
+        <article class="news-card">
+          <span class="news-date mono">2026. 11. 04.</span>
+          <h3>Új saját gyártású gasztro-sorozatok az N4 műsorán</h3>
+          <p>Hazai és nemzetközi séfek mutatkoznak be az őszi-téli szezon kiemelt kulináris produkcióiban.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CSATORNAKIOSZTÁS -->
+    <section id="lineup" class="page-section">
+      <h2 class="section-title">Csatornakiosztás</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">Kattints bármelyik csatornára a tematika és a részletek megnyitásához.</p>
+      <div class="lineup-list" id="lineup-list"></div>
+    </section>
+
+    <!-- RÓLUNK -->
+    <section id="about" class="page-section">
+      <h2 class="section-title">A NOW Média Group-ról</h2>
+      <div class="about-box">
+        <p>A <strong>NOW Média Group</strong> a hazai televíziós piac meghatározó médiavállalata, amely hat tematikus csatornán keresztül kínál sokszínű, minőségi tartalmat a nézők minden korosztálya számára.</p>
+        <p>Portfóliónk az országos főadótól kezdve a sporton, a gyermekműsorokon és a gasztronómián át egészen a prémium mozifilmekig és a zenei kultúráig lefedi a modern televíziózás teljes spektrumát.</p>
+        <div class="availability-box">
+          <span class="availability-label">Elérhetőség:</span>
+          <a href="https://youtube.com/@nexustvmediagroup?si=0ISAqASTEXnxoLNe" target="_blank" rel="noopener noreferrer" class="yt-icon-link" title="YouTube csatorna megnyitása">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const YT_URL = 'https://youtube.com/@nexustvmediagroup?si=0ISAqASTEXnxoLNe';
+    const YT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
+
+    const channels = [
+      {
+        id: 'N1',
+        img: 'N1.jpg',
+        fallbackGradient: 'linear-gradient(135deg, #00f2fe, #4facfe)',
+        theme: 'Főadó – Országos szórakoztató és közéleti csatorna',
+        description: 'A NOW Média Group zászlóshajója: saját gyártású show-műsorok, nagyszabású vetélkedők, prémium magazinok és naprakész híradások minden korosztálynak.',
+        tags: ['Saját gyártás', 'Szórakoztatás', 'Magazinok', 'Full HD']
+      },
+      {
+        id: 'N2',
+        img: 'N2.jpg',
+        fallbackGradient: 'linear-gradient(135deg, #ff0844, #ffffff)',
+        theme: 'Sportcsatorna',
+        description: 'Hazai és nemzetközi sportesemények, bajnokságok, látványos sportmagazinok és szakmai elemzések kristálytiszta képminőségben.',
+        tags: ['Labdarúgás', 'Motorsport', 'Sportmagazinok', '4K HDR']
+      },
+      {
+        id: 'N3',
+        img: 'N3.jpg',
+        fallbackGradient: 'linear-gradient(135deg, #f6d365, #43e97b)',
+        theme: 'Gyerekcsatorna',
+        description: 'Gondosan válogatott, erőszakmentes animációs sorozatok, díjnyertes mesefilmek és játékos készségfejlesztő műsorok gyerekeknek.',
+        tags: ['Rajzfilmek', 'Mesék', 'Fejlesztő tartalmak', 'Magyar szinkron']
+      },
+      {
+        id: 'N4',
+        img: 'N4.jpg',
+        fallbackGradient: 'linear-gradient(135deg, #f9d423, #2196f3)',
+        theme: 'Gasztronómia',
+        description: 'Hazai és nemzetközi sztárséfek konyhái, izgalmas főzőversenyek, street food felfedezőutak és gasztro-dokumentumfilmek.',
+        tags: ['Séfversenyek', 'Világkonyha', 'Receptműsorok', '4K HDR']
+      },
+      {
+        id: 'N5',
+        img: 'N5.jpg',
+        fallbackGradient: 'linear-gradient(135deg, #c3e856, #ff4b6e)',
+        theme: 'Film csatorna',
+        description: 'Hollywoodi szuperprodukciók, európai fesztiválfilmek, thrillerek és exkluzív drámasorozatok eredeti mozis képaránnyal.',
+        tags: ['Mozipremierek', 'Sorozatok', 'Eredeti hangsáv', 'Dolby 5.1']
+      },
+      {
+        id: 'N6',
+        img: 'N6.jpg',
+        fallbackGradient: 'linear-gradient(135deg, #ff00cc, #7928ca)',
+        theme: 'Zene csatorna',
+        description: 'A legfrissebb hazai és nemzetközi videóklipek, exkluzív koncertfelvételek, fesztivál-összefoglalók és zenei toplisták.',
+        tags: ['Videóklipek', 'Koncertek', 'Toplisták', 'Hi-Fi Audio']
+      }
+    ];
+
+    function renderLogoHTML(ch) {
+      return `<img src="${ch.img}" alt="${ch.id}" onerror="this.outerHTML='<span style=\\'font-family:Montserrat,sans-serif;font-weight:900;font-size:1.5rem;background:${ch.fallbackGradient};-webkit-background-clip:text;-webkit-text-fill-color:transparent;\\'>${ch.id}</span>'">`;
+    }
+
+    function renderHomeChannels() {
+      const grid = document.getElementById('home-channels-grid');
+      grid.innerHTML = channels.map(ch => `
+        <div class="channel-card" onclick="openChannelInLineup('${ch.id}')">
+          <div class="channel-logo-box">
+            ${renderLogoHTML(ch)}
+          </div>
+          <div>
+            <div class="channel-code">${ch.id}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLineup() {
+      const list = document.getElementById('lineup-list');
+      list.innerHTML = channels.map(ch => `
+        <div class="lineup-item" id="lineup-${ch.id}">
+          <div class="lineup-header" onclick="toggleLineup('${ch.id}')">
+            <div class="lineup-left">
+              <div class="lineup-logo">
+                ${renderLogoHTML(ch)}
+              </div>
+              <div class="channel-code">${ch.id}</div>
+            </div>
+            <span class="lineup-arrow">▼</span>
+          </div>
+          <div class="lineup-body">
+            <div class="lineup-theme-title">${ch.theme}</div>
+            <p class="lineup-desc">${ch.description}</p>
+            <div class="tags-row">
+              <a href="${YT_URL}" target="_blank" rel="noopener noreferrer" class="yt-chip" title="YouTube csatorna megnyitása">
+                ${YT_SVG}
+                <span>YouTube</span>
+              </a>
+              ${ch.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleLineup(id) {
+      const item = document.getElementById('lineup-' + id);
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.lineup-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+
+    function openChannelInLineup(id) {
+      switchTab('lineup');
+      setTimeout(() => {
+        const item = document.getElementById('lineup-' + id);
+        if (item) {
+          document.querySelectorAll('.lineup-item').forEach(el => el.classList.remove('open'));
+          item.classList.add('open');
+          item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === tabId);
+      });
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderHomeChannels();
+    renderLineup();
+  </script>
+</body>
+</html>
