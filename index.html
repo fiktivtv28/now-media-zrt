@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NOW Média Group</title>
-  <!-- Böngészőfül ikon (Favicon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='900' font-size='24'%3ENOW%3C/text%3E%3C/svg%3E">
+  <!-- Böngészőfül ikon (Favicon az új O-play emblémával) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3Cpolygon points='28,23 41,32 28,41' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -70,10 +70,10 @@
       cursor: pointer;
     }
 
-    .brand-logo img {
-      height: 44px;
+    .brand-logo svg {
+      height: 46px;
       width: auto;
-      object-fit: contain;
+      display: block;
     }
 
     .nav-right {
@@ -301,7 +301,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      padding: 24px;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       gap: 20px;
@@ -316,26 +316,28 @@
     }
 
     .channel-logo-box {
-      width: 76px;
-      height: 76px;
-      border-radius: 14px;
-      background: #000000;
-      border: 1px solid var(--border-subtle);
+      width: 88px;
+      height: 88px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #131620, #07080c);
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
+      padding: 4px;
     }
 
-    .channel-logo-box img {
+    .channel-logo-box svg,
+    .lineup-logo svg {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      display: block;
     }
 
     .channel-code {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 900;
       letter-spacing: -0.02em;
     }
@@ -360,7 +362,7 @@
     }
 
     .lineup-header {
-      padding: 18px 24px;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -375,21 +377,16 @@
     }
 
     .lineup-logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 12px;
-      background: #000000;
-      border: 1px solid var(--border-subtle);
+      width: 74px;
+      height: 74px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #131620, #07080c);
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-    }
-
-    .lineup-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      padding: 4px;
     }
 
     .lineup-arrow {
@@ -522,9 +519,26 @@
 
   <header>
     <div class="nav-container">
-      <div class="brand-logo" onclick="switchTab('home')">
-        <img src="Now Media group logo.jpg" alt="NOW Média Group" onerror="this.outerHTML='<span style=\'font-family:Montserrat,sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:-0.03em;\'>NOW <span style=\'font-weight:500;font-size:0.95rem;color:#a0a0b0;\'>Média Group</span></span>'">
+      <!-- EGYEDI NOW MÉDIA GROUP FŐLOGÓ -->
+      <div class="brand-logo" onclick="switchTab('home')" title="NOW Média Group">
+        <svg viewBox="0 0 340 86" xmlns="http://www.w3.org/2000/svg">
+          <!-- N betű -->
+          <path d="M12 58V14h11l20 26V14h11v44H43L23 32v26H12z" fill="#ffffff"/>
+          <!-- O betű Play háromszöggel és csillaggal -->
+          <circle cx="88" cy="36" r="19" fill="none" stroke="#ffffff" stroke-width="8.5"/>
+          <polygon points="83,27 97,36 83,45" fill="#ffffff"/>
+          <polygon points="99,18 100.5,21.5 104,22 101.2,24.5 102,28 99,26 96,28 96.8,24.5 94,22 97.5,21.5" fill="#ffffff"/>
+          <!-- W betű -->
+          <path d="M117 14h11.5l7.5 28 8-28h10l8 28 7.5-28H181l-13 44h-11l-8-27-8 27h-11l-13-44z" fill="#ffffff"/>
+          <!-- Hullámvonal a NOW alatt -->
+          <path d="M14 68 Q 56 61, 98 69 T 178 65" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M26 75 Q 66 69, 106 76 T 166 72" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Média Group felirat jobbra -->
+          <text x="195" y="33" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">Média</text>
+          <text x="195" y="57" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">Group</text>
+        </svg>
       </div>
+
       <div class="nav-right">
         <nav class="nav-tabs">
           <button class="nav-tab active" data-target="home" onclick="switchTab('home')">Főoldal</button>
@@ -622,64 +636,124 @@
     const channels = [
       {
         id: 'N1',
-        img: 'N1.jpg',
-        fallbackGradient: 'linear-gradient(135deg, #00f2fe, #4facfe)',
+        accent: '#4facfe',
         theme: 'Főadó – Országos szórakoztató és közéleti csatorna',
         description: 'A NOW Média Group zászlóshajója: saját gyártású show-műsorok, nagyszabású vetélkedők, prémium magazinok és naprakész híradások minden korosztálynak.',
-        tags: ['Saját gyártás', 'Szórakoztatás', 'Magazinok', 'Full HD']
+        tags: ['Saját gyártás', 'Szórakoztatás', 'Magazinok', 'Full HD'],
+        svg: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f2fe"/>
+                <stop offset="100%" stop-color="#4facfe"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 68 L15 30 L41 50 L60 18 L79 50 L105 30 L98 68 Z" fill="rgba(79,172,254,0.18)" stroke="url(#crownGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+            <line x1="23" y1="75" x2="97" y2="75" stroke="url(#crownGrad)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="60" cy="13" r="3.2" fill="#00f2fe"/>
+            <circle cx="14" cy="25" r="2.8" fill="#00f2fe"/>
+            <circle cx="106" cy="25" r="2.8" fill="#00f2fe"/>
+            <text x="60" y="103" text-anchor="middle" fill="#4facfe" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1">N1</text>
+          </svg>`
       },
       {
         id: 'N2',
-        img: 'N2.jpg',
-        fallbackGradient: 'linear-gradient(135deg, #ff0844, #ffffff)',
+        accent: '#ff4b2b',
         theme: 'Sportcsatorna',
         description: 'Hazai és nemzetközi sportesemények, bajnokságok, látványos sportmagazinok és szakmai elemzések kristálytiszta képminőségben.',
-        tags: ['Labdarúgás', 'Motorsport', 'Sportmagazinok', '4K HDR']
+        tags: ['Labdarúgás', 'Motorsport', 'Sportmagazinok', '4K HDR'],
+        svg: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ballGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9a00"/>
+                <stop offset="100%" stop-color="#ff0844"/>
+              </linearGradient>
+            </defs>
+            <path d="M48 36 L16 48 L43 50 L14 64 L48 61 Z" fill="#ff3b30"/>
+            <circle cx="70" cy="46" r="25" fill="url(#ballGrad)"/>
+            <path d="M45 46 H95 M70 21 V71 M52 29 Q70 46 52 63 M88 29 Q70 46 88 63" fill="none" stroke="#1a0505" stroke-width="2.8"/>
+            <polygon points="33,24 35.5,29 40.5,29 36.5,32.5 38,37.5 33,34 28,37.5 29.5,32.5 25.5,29 30.5,29" fill="#ffb199"/>
+            <text x="60" y="103" text-anchor="middle" fill="#ff5e62" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1">N2</text>
+          </svg>`
       },
       {
         id: 'N3',
-        img: 'N3.jpg',
-        fallbackGradient: 'linear-gradient(135deg, #f6d365, #43e97b)',
+        accent: '#43e97b',
         theme: 'Gyerekcsatorna',
         description: 'Gondosan válogatott, erőszakmentes animációs sorozatok, díjnyertes mesefilmek és játékos készségfejlesztő műsorok gyerekeknek.',
-        tags: ['Rajzfilmek', 'Mesék', 'Fejlesztő tartalmak', 'Magyar szinkron']
+        tags: ['Rajzfilmek', 'Mesék', 'Fejlesztő tartalmak', 'Magyar szinkron'],
+        svg: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="46" r="25" fill="#00b4d8"/>
+            <path d="M60 21 A25 25 0 0 1 60 71 A14.5 14.5 0 0 1 60 46 A14.5 14.5 0 0 0 60 21 Z" fill="#ffb703"/>
+            <circle cx="51" cy="41" r="3.4" fill="#050507"/>
+            <circle cx="69" cy="41" r="3.4" fill="#050507"/>
+            <path d="M52 52 Q60 60 68 52" fill="none" stroke="#050507" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="29" cy="32" r="4.5" fill="#ffb703"/>
+            <circle cx="89" cy="26" r="4" fill="#00b4d8"/>
+            <text x="60" y="103" text-anchor="middle" fill="#43e97b" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1">N3</text>
+          </svg>`
       },
       {
         id: 'N4',
-        img: 'N4.jpg',
-        fallbackGradient: 'linear-gradient(135deg, #f9d423, #2196f3)',
+        accent: '#f9d423',
         theme: 'Gasztronómia',
         description: 'Hazai és nemzetközi sztárséfek konyhái, izgalmas főzőversenyek, street food felfedezőutak és gasztro-dokumentumfilmek.',
-        tags: ['Séfversenyek', 'Világkonyha', 'Receptműsorok', '4K HDR']
+        tags: ['Séfversenyek', 'Világkonyha', 'Receptműsorok', '4K HDR'],
+        svg: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M58 72 C32 67, 23 41, 42 20 C56 34, 60 53, 58 72 Z" fill="#38b000"/>
+            <path d="M62 72 C88 67, 97 41, 78 20 C64 34, 60 53, 62 72 Z" fill="#ffb703"/>
+            <path d="M74 28 V42 M78.5 28 V42 M83 28 V42 M78.5 42 V63" stroke="#0b0d14" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="60" y="103" text-anchor="middle" fill="#f9d423" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1">N4</text>
+          </svg>`
       },
       {
         id: 'N5',
-        img: 'N5.jpg',
-        fallbackGradient: 'linear-gradient(135deg, #c3e856, #ff4b6e)',
+        accent: '#b57edc',
         theme: 'Film csatorna',
         description: 'Hollywoodi szuperprodukciók, európai fesztiválfilmek, thrillerek és exkluzív drámasorozatok eredeti mozis képaránnyal.',
-        tags: ['Mozipremierek', 'Sorozatok', 'Eredeti hangsáv', 'Dolby 5.1']
+        tags: ['Mozipremierek', 'Sorozatok', 'Eredeti hangsáv', 'Dolby 5.1'],
+        svg: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c77dff"/>
+                <stop offset="100%" stop-color="#5a189a"/>
+              </linearGradient>
+            </defs>
+            <polygon points="37,22 83,22 99,41 60,75 21,41" fill="url(#gemGrad)" stroke="#e0aaff" stroke-width="2.8" stroke-linejoin="round"/>
+            <polyline points="21,41 99,41" fill="none" stroke="#e0aaff" stroke-width="2.2"/>
+            <polyline points="37,22 46,41 60,75 74,41 83,22" fill="none" stroke="#e0aaff" stroke-width="2.2"/>
+            <text x="60" y="103" text-anchor="middle" fill="#c77dff" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1">N5</text>
+          </svg>`
       },
       {
         id: 'N6',
-        img: 'N6.jpg',
-        fallbackGradient: 'linear-gradient(135deg, #ff00cc, #7928ca)',
+        accent: '#ff2a85',
         theme: 'Zene csatorna',
         description: 'A legfrissebb hazai és nemzetközi videóklipek, exkluzív koncertfelvételek, fesztivál-összefoglalók és zenei toplisták.',
-        tags: ['Videóklipek', 'Koncertek', 'Toplisták', 'Hi-Fi Audio']
+        tags: ['Videóklipek', 'Koncertek', 'Toplisták', 'Hi-Fi Audio'],
+        svg: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="15,47 24,47 30,33 37,61 45,23 52,68 58,47" fill="none" stroke="#ff2a85" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="67" y1="21" x2="67" y2="71" stroke="#00f5d4" stroke-width="5" stroke-linecap="round"/>
+            <line x1="77" y1="30" x2="77" y2="62" stroke="#00f5d4" stroke-width="5" stroke-linecap="round"/>
+            <line x1="87" y1="25" x2="87" y2="67" stroke="#00f5d4" stroke-width="5" stroke-linecap="round"/>
+            <line x1="97" y1="37" x2="97" y2="55" stroke="#00f5d4" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="106" cy="46" r="2.8" fill="#00f5d4"/>
+            <text x="60" y="103" text-anchor="middle" fill="#ff2a85" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" letter-spacing="1">N6</text>
+          </svg>`
       }
     ];
-
-    function renderLogoHTML(ch) {
-      return `<img src="${ch.img}" alt="${ch.id}" onerror="this.outerHTML='<span style=\\'font-family:Montserrat,sans-serif;font-weight:900;font-size:1.5rem;background:${ch.fallbackGradient};-webkit-background-clip:text;-webkit-text-fill-color:transparent;\\'>${ch.id}</span>'">`;
-    }
 
     function renderHomeChannels() {
       const grid = document.getElementById('home-channels-grid');
       grid.innerHTML = channels.map(ch => `
         <div class="channel-card" onclick="openChannelInLineup('${ch.id}')">
           <div class="channel-logo-box">
-            ${renderLogoHTML(ch)}
+            ${ch.svg}
           </div>
           <div>
             <div class="channel-code">${ch.id}</div>
@@ -695,7 +769,7 @@
           <div class="lineup-header" onclick="toggleLineup('${ch.id}')">
             <div class="lineup-left">
               <div class="lineup-logo">
-                ${renderLogoHTML(ch)}
+                ${ch.svg}
               </div>
               <div class="channel-code">${ch.id}</div>
             </div>
@@ -747,7 +821,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Valós online látogatásszámláló frissítése
     async function updateVisitorCounter() {
       const countEl = document.getElementById('visit-count');
       try {
